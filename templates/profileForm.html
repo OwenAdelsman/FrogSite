@@ -1,0 +1,47 @@
+<!-- page that contains the input form -->
+{% extends "base.html" %} {% block content %}
+<h2>User Profile</h2>
+{% if error %}
+<p class="error">{{ error }}</p>
+{% endif %}
+<form method="POST">
+  <div>
+    <label for="name">Name *:</label>
+    <input type="text" id="name" name="name" required />
+  </div>
+  <div>
+    <label for="email">Email *:</label>
+    <input type="email" id="email" name="email" required />
+  </div>
+  <div>
+    <label for="quan">How many Frogs have you served?*:</label>
+    <input type="number" id="quan" name="quan" min="1" max="587419" required />
+  </div>
+  <div>
+    <label for="comments">Comments or Issues:</label>
+    <textarea id="comments" name="comments" rows="4"></textarea>
+  </div>
+  <div>
+    <label for="fop">How much do you like Frogs?*:</label>
+    <select id="fop" name="fop" required>
+      <option value="">Your frog opinion</option>
+      <option value="Very Strongly">Very Strongly</option>
+      <option value="Strongly">Strongly</option>
+      <option value="Neutral">Neutral</option>
+      <option value="Dislike">Dislike</option>
+      <option value="Strongly Dislike">Strongly Dislike</option>
+      <option value="I would die for my Amphibian Overlords">I would die for my Amphibian Overlords</option>
+    </select>
+  </div>
+  <div>
+    <label for="servitude">Will you serve your Amphibian Overlords?</label>
+    <input
+      type="checkbox"
+      id="servitude"
+      name="servitude"
+      value="yes"
+    />
+  </div>
+  <button type="submit">Save Profile</button>
+</form>
+{% endblock %}

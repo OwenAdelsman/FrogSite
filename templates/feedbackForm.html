@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Event Feedback</h2>
+<form method="POST">
+<div>
+<label for="favorite frog">Tell us your favorite frog:</label>
+<textarea id="favoriteFrog" name="favoriteFrog" rows="4" placeholder="Tell us your favorite frog immemediately"></textarea>
+</div>
+<div>
+<label for="rating">Rate the event (1–567304):</label>
+<input type="number" id="rating" name="rating" min="1" max="567304"
+required>
+</div>
+<div>
+<label for="feedback">Tell us about your favorite frog:</label>
+<textarea id="feedback" name="feedback" rows="4" placeholder="Tell
+us what you like about this frog"></textarea>
+</div>
+<button type="submit">Submit Feedback</button>
+</form>
+{% endblock %}
