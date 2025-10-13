@@ -3,7 +3,6 @@
 <h2 class="success">You've made an excellent choice!</h2>
 <p><strong>Your chosen Frog:</strong> {{ favoriteFrog if favoriteFrog else "no Frog selected" }}</p>
 <p><strong>Rating:</strong> {{ rating }}</p>
-<p><strong>What you like about the Frog:</strong> {{ feedback if feedback else "No
-comments provided" }}</p>
+<p><strong>What you like about the Frog:</strong> {{ comment if comment else "no Feedback provided" }}</p>
 <a href="{{ url_for('feedback') }}">Submit More Feedback</a>
 {% endblock %}
