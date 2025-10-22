@@ -23,6 +23,24 @@
         <td>{{ profile.servitude }}</td>
         <td>{{ profile.comments }}</td>
         <td>{{ profile.created_at }}</td>
+        <td>
+      <a href="{{url_for('admin_profiles_edit')}}?profileId={{profile.id}}"
+        ><button>Edit</button></a
+      >
+    </td>
+    <td>
+      <div>
+        <form method="POST" action="{{url_for('admin_profilesDeleteButton')}}">
+          <input
+            type="hidden"
+            name="profileId"
+            id="profileId"
+            value="{{profile.id}}"
+          />
+          <button type="submit">Delete</button>
+        </form>
+      </div>
+    </td>
     </tr>
     {% endfor %}
 </table>

@@ -122,3 +122,85 @@ def admin_profiles():
 def admin_feedback():
     feedbacks = Feedback.query.all()
     return render_template('admin_feedback.html', feedbacks=feedbacks)
+
+@app.route('/admin/profiles/deleteButton', methods=['POST'])
+def admin_profilesDeleteButton():
+    try:
+        profileId = request.form.get('profileId', '')
+
+        if not profileId:
+            error = f"No profile id included for deletion."
+            profiles = Profile.query.all()
+            return render_template('admin_profiles.html', profiles=profiles, error=error)
+
+        profile_to_delete = Profile.query.filter_by(id=profileId).first()
+
+        if not profile_to_delete:
+            error = f"No profile found with id = {profileId}"
+            profiles = Profile.query.all()
+            return render_template('admin_profiles.html', profiles=profiles, error=error)
+
+        db.session.delete(profile_to_delete)
+
+        db.session.commit()
+
+        return redirect(url_for('admin_profiles'))
+
+    except Exception as e:
+        db.session.rollback()
+        error = f"Error writing to database file."
+        profiles = Profile.query.all()
+        return render_template('admin_profiles.html', profiles=profiles, error=error)
+
+@app.route('/admin/profiles/edit', methods=['GET', 'POST'])
+def admin_profiles_edit():
+    if request.method == 'POST':
+        profileId = request.form.get('profileId', '')
+
+        if not profileId:
+            error = f"No profile id provided."
+            profiles = Profile.query.all()
+            return render_template('admin_profiles.html', profiles=profiles, error=error)
+
+        profileToUpdate = Profile.query.filter_by(id=profileId).first()
+
+        if not profileToUpdate:
+            error = f"No profile found to edit with id = {profileId}."
+            profiles = Profile.query.all()
+            return render_template('admin_profiles.html', profiles=profiles, error=error)
+
+        try:
+            profileToUpdate.name = request.form.get(
+                'name', profileToUpdate.name)
+            profileToUpdate.email = request.form.get(
+                'email', profileToUpdate.email)
+            profileToUpdate.quan = request.form.get(
+                'quan', profileToUpdate.quan)
+            profileToUpdate.fop = request.form.get('fop', profileToUpdate.fop)
+            profileToUpdate.servitude = request.form.get(
+                'servitude', False) == "yes"
+            profileToUpdate.comments = request.form.get(
+                'comments', profileToUpdate.comments)
+            db.session.commit()
+            return redirect(url_for('admin_profiles'))
+        except Exception as e:
+            db.session.rollback()
+            error = f"Error writing to database file."
+            profiles = Profile.query.all()
+            return render_template('admin_profiles.html', profiles=profiles, error=error)
+
+    profileId = request.args.get('profileId')
+
+    if not profileId:
+        error = f"No profile id provided."
+        profiles = Profile.query.all()
+        return render_template('admin_profiles.html', profiles=profiles, error=error)
+
+    profileToEdit = Profile.query.filter_by(id=profileId).first()
+
+    if not profileToEdit:
+        error = f"No profile found to edit with id = {profileId}"
+        profiles = Profile.query.all()
+        return render_template('admin_profiles.html', profiles=profiles, error=error)
+
+    return render_template('profileEdit.html', profile=profileToEdit)
